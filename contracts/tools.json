@@ -1,0 +1,196 @@
+{
+  "search_products": {
+    "input": {
+      "query": "string",
+      "max_price": "number?",
+      "category": "string?",
+      "limit": "integer?"
+    },
+    "output": {
+      "products": "Product[]"
+    },
+    "errors": [
+      "INVALID_INPUT"
+    ]
+  },
+  "get_product": {
+    "input": {
+      "product_id": "string"
+    },
+    "output": {
+      "product": "Product"
+    },
+    "errors": [
+      "NOT_FOUND"
+    ]
+  },
+  "check_inventory": {
+    "input": {
+      "product_id": "string",
+      "size": "string?"
+    },
+    "output": {
+      "in_stock": "boolean",
+      "quantity": "integer"
+    },
+    "errors": [
+      "NOT_FOUND"
+    ]
+  },
+  "add_to_cart": {
+    "input": {
+      "customer_id": "string",
+      "product_id": "string",
+      "size": "string?",
+      "quantity": "integer?"
+    },
+    "output": {
+      "cart": "Cart"
+    },
+    "errors": [
+      "NOT_FOUND",
+      "OUT_OF_STOCK",
+      "INVALID_INPUT"
+    ]
+  },
+  "get_cart": {
+    "input": {
+      "customer_id": "string"
+    },
+    "output": {
+      "cart": "Cart"
+    },
+    "errors": []
+  },
+  "place_order": {
+    "input": {
+      "customer_id": "string",
+      "confirmed": "boolean",
+      "address": "string?"
+    },
+    "output": {
+      "order": "Order"
+    },
+    "errors": [
+      "EMPTY_CART",
+      "NOT_CONFIRMED",
+      "OUT_OF_STOCK"
+    ]
+  },
+  "get_order": {
+    "input": {
+      "customer_id": "string",
+      "order_id": "string?"
+    },
+    "output": {
+      "order": "Order"
+    },
+    "errors": [
+      "NOT_FOUND"
+    ]
+  },
+  "cancel_order": {
+    "input": {
+      "customer_id": "string",
+      "order_id": "string"
+    },
+    "output": {
+      "order": "Order"
+    },
+    "errors": [
+      "NOT_FOUND",
+      "NOT_CANCELLABLE"
+    ]
+  },
+  "quote_shipping": {
+    "input": {
+      "destination": "string?",
+      "weight_kg": "number?"
+    },
+    "output": {
+      "options": "ShippingOption[]"
+    },
+    "errors": []
+  },
+  "track_shipment": {
+    "input": {
+      "customer_id": "string",
+      "order_id": "string?"
+    },
+    "output": {
+      "shipment": "Shipment"
+    },
+    "errors": [
+      "NOT_FOUND"
+    ]
+  },
+  "update_address": {
+    "input": {
+      "customer_id": "string",
+      "order_id": "string",
+      "address": "string"
+    },
+    "output": {
+      "order": "Order"
+    },
+    "errors": [
+      "NOT_FOUND",
+      "ALREADY_SHIPPED"
+    ]
+  },
+  "create_ticket": {
+    "input": {
+      "customer_id": "string",
+      "subject": "string",
+      "details": "string?",
+      "order_id": "string?"
+    },
+    "output": {
+      "ticket": "Ticket"
+    },
+    "errors": [
+      "INVALID_INPUT"
+    ]
+  },
+  "create_rma": {
+    "input": {
+      "customer_id": "string",
+      "order_id": "string",
+      "reason": "string"
+    },
+    "output": {
+      "rma": "RMA"
+    },
+    "errors": [
+      "NOT_FOUND",
+      "NOT_RETURNABLE"
+    ]
+  },
+  "list_orders": {
+    "input": {
+      "customer_id": "string",
+      "limit": "integer?"
+    },
+    "output": {
+      "orders": "OrderSummary[]"
+    },
+    "errors": []
+  },
+  "request_refund": {
+    "input": {
+      "customer_id": "string",
+      "order_id": "string",
+      "amount": "number",
+      "reason": "string"
+    },
+    "output": {
+      "refund": "Refund"
+    },
+    "errors": [
+      "NOT_FOUND",
+      "NOT_RETURNABLE",
+      "INVALID_INPUT",
+      "POLICY_DENIED"
+    ]
+  }
+}

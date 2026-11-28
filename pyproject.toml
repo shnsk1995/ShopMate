@@ -1,0 +1,38 @@
+[project]
+name = "commerce-assistant"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "strands-agents[a2a,otel]>=1.67,<2",
+  "bedrock-agentcore[a2a]>=1.28,<2",
+  "boto3>=1.44",
+  "fastapi>=0.165",
+  "uvicorn[standard]>=0.30",
+  "httpx>=0.27",
+  "psycopg[binary,pool]>=3.2",
+  "opentelemetry-instrumentation-httpx",
+  "opentelemetry-instrumentation-fastapi",
+  "opentelemetry-instrumentation-starlette",
+  "opentelemetry-exporter-otlp-proto-http",
+  "pydantic>=2.7",
+  "pyyaml>=6",
+  "pyjwt[crypto]>=2.8",
+  "aws-cdk-lib>=2.278,<3",
+  "constructs>=10",
+  "mcp-proxy-for-aws>=2.0,<3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.5"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = [".venv", "frontend", "cdk.out", "build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]  # long prompt strings are fine
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,6 @@
+{
+  "request_refund": {
+    "description": "Refunds above this amount (USD) must be handled by a human agent.",
+    "forbid_when": {"field": "amount", "greater_than": 200}
+  }
+}

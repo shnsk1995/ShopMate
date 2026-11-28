@@ -1,0 +1,35 @@
+# ─────────────────────────────────────────────────────────────
+#  YOUR assistant. Edit this file; everything else reads from it.
+#  Every AWS resource is named  <app_name>-<owner>-<resource>.
+# ─────────────────────────────────────────────────────────────
+app_name: shopmate            # short, lowercase, letters/digits/hyphens (e.g. trailpal, bookworm)
+owner: hari                   # your id; keeps your resources apart from other students'
+display_name: "ShopMate"      # shown in the chat UI header
+tagline: "Shop anything, just ask"
+greeting: "Hi! I can help you find products, place orders, track shipments and answer policy questions."
+
+region: us-east-2             # AWS region for everything
+theme: abo                    # folder under data/themes/ (abo | outdoor | or generate your own with scripts/import_abo.py)
+
+models:
+  orchestrator: us.anthropic.claude-sonnet-4-6   # reasoning-heavy routing
+  specialist: us.anthropic.claude-haiku-4-5-20251001-v1:0      # fast + cheap for specialists
+  embedding: amazon.titan-embed-text-v2:0       # 1024-dim vectors for semantic product search
+
+github:
+  repo: ""                    # "your-user/your-repo", used for the OIDC deploy role
+
+# Local dev ports
+ports:
+  orchestrator: 9100
+  product_search: 9101
+  orders: 9102
+  policy: 9103
+  shipping: 9104
+  support: 9105
+  backend: 8010
+  frontend: 5180
+
+observability:
+  tracing: true                       # OpenTelemetry traces; harmless if no viewer is listening
+  otlp_endpoint: http://127.0.0.1:4318   # local OTLP/HTTP receiver (Jaeger, Langfuse, ...). In AWS the runtime sets its own.

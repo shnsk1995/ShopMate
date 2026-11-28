@@ -1,0 +1,8 @@
+# Runtime dependencies of the backend API container (Lambda + Lambda Web Adapter). Keep in step with pyproject.toml.
+fastapi>=0.165
+uvicorn[standard]>=0.30
+httpx>=0.27
+pydantic>=2.7
+pyyaml>=6
+pyjwt[crypto]>=2.8
+boto3>=1.44

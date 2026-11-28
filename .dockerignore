@@ -1,0 +1,15 @@
+*
+!requirements-agents.txt
+!assistant.config.yaml
+!agents
+!common
+!contracts
+!tools
+!infra/agents.Dockerfile
+!data
+!backend
+!requirements-backend.txt
+!infra/backend.Dockerfile
+**/__pycache__
+**/*.pyc
+data/themes/*/ATTRIBUTION.md

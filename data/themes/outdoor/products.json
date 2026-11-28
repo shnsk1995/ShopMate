@@ -1,0 +1,722 @@
+[
+  {
+    "product_id": "P-1001",
+    "brand": "Merrell",
+    "name": "Merrell Moab 3 Waterproof Hiking Boot",
+    "category": "boots",
+    "price": 89.99,
+    "waterproof": true,
+    "description": "Classic mid-height waterproof hiking boot with Vibram sole.",
+    "inventory": {
+      "7": 0,
+      "8": 6,
+      "9": 7,
+      "10": 8,
+      "11": 9,
+      "12": 10
+    }
+  },
+  {
+    "product_id": "P-1002",
+    "brand": "Merrell",
+    "name": "Merrell Moab Speed Mid GTX",
+    "category": "boots",
+    "price": 99.95,
+    "waterproof": true,
+    "description": "Lightweight Gore-Tex mid boot for fast day hikes.",
+    "inventory": {
+      "7": 6,
+      "8": 7,
+      "9": 8,
+      "10": 9,
+      "11": 10,
+      "12": 11
+    }
+  },
+  {
+    "product_id": "P-1003",
+    "brand": "Merrell",
+    "name": "Merrell Moab 3 Low Hiking Shoe",
+    "category": "shoes",
+    "price": 79.99,
+    "waterproof": false,
+    "description": "Breathable low-cut hiker for dry trails.",
+    "inventory": {
+      "7": 7,
+      "8": 8,
+      "9": 9,
+      "10": 10,
+      "11": 11,
+      "12": 5
+    }
+  },
+  {
+    "product_id": "P-1004",
+    "brand": "Salomon",
+    "name": "Salomon X Ultra 4 Mid GTX",
+    "category": "boots",
+    "price": 149.95,
+    "waterproof": true,
+    "description": "Stable waterproof boot with Contagrip traction.",
+    "inventory": {
+      "7": 8,
+      "8": 9,
+      "9": 10,
+      "10": 11,
+      "11": 5,
+      "12": 6
+    }
+  },
+  {
+    "product_id": "P-1005",
+    "brand": "Salomon",
+    "name": "Salomon Speedcross 6",
+    "category": "shoes",
+    "price": 130.0,
+    "waterproof": false,
+    "description": "Aggressive-lug trail running shoe.",
+    "inventory": {
+      "7": 9,
+      "8": 10,
+      "9": 11,
+      "10": 5,
+      "11": 6,
+      "12": 7
+    }
+  },
+  {
+    "product_id": "P-1006",
+    "brand": "Columbia",
+    "name": "Columbia Newton Ridge Plus II Waterproof",
+    "category": "boots",
+    "price": 74.99,
+    "waterproof": true,
+    "description": "Budget waterproof leather-and-mesh hiker.",
+    "inventory": {
+      "7": 10,
+      "8": 11,
+      "9": 5,
+      "10": 6,
+      "11": 7,
+      "12": 8
+    }
+  },
+  {
+    "product_id": "P-1007",
+    "brand": "Columbia",
+    "name": "Columbia Redmond III Waterproof",
+    "category": "boots",
+    "price": 69.99,
+    "waterproof": true,
+    "description": "Entry-level waterproof boot for casual hikes.",
+    "inventory": {
+      "7": 11,
+      "8": 5,
+      "9": 6,
+      "10": 7,
+      "11": 8,
+      "12": 0
+    }
+  },
+  {
+    "product_id": "P-1008",
+    "brand": "Keen",
+    "name": "Keen Targhee III Waterproof Mid",
+    "category": "boots",
+    "price": 159.95,
+    "waterproof": true,
+    "description": "Wide toe box, waterproof leather boot.",
+    "inventory": {
+      "7": 5,
+      "8": 6,
+      "9": 7,
+      "10": 8,
+      "11": 0,
+      "12": 10
+    }
+  },
+  {
+    "product_id": "P-1009",
+    "brand": "Keen",
+    "name": "Keen Newport H2 Sandal",
+    "category": "shoes",
+    "price": 109.95,
+    "waterproof": true,
+    "description": "Closed-toe water sandal.",
+    "inventory": {
+      "7": 6,
+      "8": 7,
+      "9": 8,
+      "10": 0,
+      "11": 10,
+      "12": 11
+    }
+  },
+  {
+    "product_id": "P-1010",
+    "brand": "Oboz",
+    "name": "Oboz Sawtooth X Low",
+    "category": "shoes",
+    "price": 134.95,
+    "waterproof": false,
+    "description": "Cushioned low-cut trail shoe.",
+    "inventory": {
+      "7": 7,
+      "8": 8,
+      "9": 0,
+      "10": 10,
+      "11": 11,
+      "12": 5
+    }
+  },
+  {
+    "product_id": "P-1011",
+    "brand": "Oboz",
+    "name": "Oboz Bridger Mid Waterproof",
+    "category": "boots",
+    "price": 179.95,
+    "waterproof": true,
+    "description": "Durable backpacking boot.",
+    "inventory": {
+      "7": 8,
+      "8": 0,
+      "9": 10,
+      "10": 11,
+      "11": 5,
+      "12": 6
+    }
+  },
+  {
+    "product_id": "P-1012",
+    "brand": "Hoka",
+    "name": "Hoka Anacapa 2 Mid GTX",
+    "category": "boots",
+    "price": 185.0,
+    "waterproof": true,
+    "description": "Cushioned, lightweight waterproof hiker.",
+    "inventory": {
+      "7": 0,
+      "8": 10,
+      "9": 11,
+      "10": 5,
+      "11": 6,
+      "12": 7
+    }
+  },
+  {
+    "product_id": "P-1013",
+    "brand": "Teva",
+    "name": "Teva Hurricane XLT2",
+    "category": "shoes",
+    "price": 59.95,
+    "waterproof": true,
+    "description": "Classic river sandal.",
+    "inventory": {
+      "7": 10,
+      "8": 11,
+      "9": 5,
+      "10": 6,
+      "11": 7,
+      "12": 8
+    }
+  },
+  {
+    "product_id": "P-1014",
+    "brand": "Timberland",
+    "name": "Timberland White Ledge Mid Waterproof",
+    "category": "boots",
+    "price": 94.99,
+    "waterproof": true,
+    "description": "Rugged all-day waterproof boot.",
+    "inventory": {
+      "7": 11,
+      "8": 5,
+      "9": 6,
+      "10": 7,
+      "11": 8,
+      "12": 9
+    }
+  },
+  {
+    "product_id": "P-1015",
+    "brand": "Danner",
+    "name": "Danner Mountain 600",
+    "category": "boots",
+    "price": 239.95,
+    "waterproof": true,
+    "description": "Heritage leather boot, resolable.",
+    "inventory": {
+      "7": 5,
+      "8": 6,
+      "9": 7,
+      "10": 8,
+      "11": 9,
+      "12": 10
+    }
+  },
+  {
+    "product_id": "P-1016",
+    "brand": "Patagonia",
+    "name": "Patagonia Torrentshell 3L Jacket",
+    "category": "jackets",
+    "price": 179.0,
+    "waterproof": true,
+    "description": "Recycled 3-layer waterproof rain jacket.",
+    "inventory": {
+      "S": 6,
+      "M": 7,
+      "L": 8,
+      "XL": 9
+    }
+  },
+  {
+    "product_id": "P-1017",
+    "brand": "Patagonia",
+    "name": "Patagonia Nano Puff Jacket",
+    "category": "jackets",
+    "price": 239.0,
+    "waterproof": false,
+    "description": "Warm, packable synthetic insulation.",
+    "inventory": {
+      "S": 7,
+      "M": 8,
+      "L": 9,
+      "XL": 10
+    }
+  },
+  {
+    "product_id": "P-1018",
+    "brand": "The North Face",
+    "name": "The North Face Venture 2 Jacket",
+    "category": "jackets",
+    "price": 99.0,
+    "waterproof": true,
+    "description": "Packable waterproof shell.",
+    "inventory": {
+      "S": 8,
+      "M": 9,
+      "L": 10,
+      "XL": 11
+    }
+  },
+  {
+    "product_id": "P-1019",
+    "brand": "The North Face",
+    "name": "The North Face ThermoBall Eco Jacket",
+    "category": "jackets",
+    "price": 220.0,
+    "waterproof": false,
+    "description": "Lightweight insulated jacket.",
+    "inventory": {
+      "S": 9,
+      "M": 10,
+      "L": 11,
+      "XL": 5
+    }
+  },
+  {
+    "product_id": "P-1020",
+    "brand": "Columbia",
+    "name": "Columbia Watertight II Jacket",
+    "category": "jackets",
+    "price": 84.99,
+    "waterproof": true,
+    "description": "Fully seam-sealed rain jacket.",
+    "inventory": {
+      "S": 10,
+      "M": 11,
+      "L": 5,
+      "XL": 0
+    }
+  },
+  {
+    "product_id": "P-1021",
+    "brand": "Arc'teryx",
+    "name": "Arc'teryx Beta LT Jacket",
+    "category": "jackets",
+    "price": 450.0,
+    "waterproof": true,
+    "description": "Premium Gore-Tex shell.",
+    "inventory": {
+      "S": 11,
+      "M": 5,
+      "L": 0,
+      "XL": 7
+    }
+  },
+  {
+    "product_id": "P-1022",
+    "brand": "REI Co-op",
+    "name": "REI Co-op Rainier Rain Jacket",
+    "category": "jackets",
+    "price": 89.95,
+    "waterproof": true,
+    "description": "Dependable everyday rain shell.",
+    "inventory": {
+      "S": 5,
+      "M": 0,
+      "L": 7,
+      "XL": 8
+    }
+  },
+  {
+    "product_id": "P-1023",
+    "brand": "Smartwool",
+    "name": "Smartwool Classic Hike Crew Socks",
+    "category": "socks",
+    "price": 24.0,
+    "waterproof": false,
+    "description": "Merino hiking socks, medium cushion.",
+    "inventory": {
+      "S": 0,
+      "M": 7,
+      "L": 8,
+      "XL": 9
+    }
+  },
+  {
+    "product_id": "P-1024",
+    "brand": "Darn Tough",
+    "name": "Darn Tough Hiker Boot Sock Full Cushion",
+    "category": "socks",
+    "price": 26.0,
+    "waterproof": false,
+    "description": "Lifetime-guaranteed merino socks.",
+    "inventory": {
+      "S": 7,
+      "M": 8,
+      "L": 9,
+      "XL": 10
+    }
+  },
+  {
+    "product_id": "P-1025",
+    "brand": "Icebreaker",
+    "name": "Icebreaker Merino 150 Base Layer",
+    "category": "base-layers",
+    "price": 90.0,
+    "waterproof": false,
+    "description": "Lightweight merino base layer.",
+    "inventory": {
+      "S": 8,
+      "M": 9,
+      "L": 10,
+      "XL": 11
+    }
+  },
+  {
+    "product_id": "P-1026",
+    "brand": "Osprey",
+    "name": "Osprey Talon 22 Daypack",
+    "category": "packs",
+    "price": 130.0,
+    "waterproof": false,
+    "description": "22L daypack with ventilated back panel.",
+    "inventory": {
+      "One size": 9
+    }
+  },
+  {
+    "product_id": "P-1027",
+    "brand": "Osprey",
+    "name": "Osprey Atmos AG 65 Backpack",
+    "category": "packs",
+    "price": 300.0,
+    "waterproof": false,
+    "description": "65L backpacking pack, Anti-Gravity suspension.",
+    "inventory": {
+      "One size": 10
+    }
+  },
+  {
+    "product_id": "P-1028",
+    "brand": "Deuter",
+    "name": "Deuter Futura 24",
+    "category": "packs",
+    "price": 140.0,
+    "waterproof": false,
+    "description": "24L day hiking pack.",
+    "inventory": {
+      "One size": 11
+    }
+  },
+  {
+    "product_id": "P-1029",
+    "brand": "Gregory",
+    "name": "Gregory Baltoro 75",
+    "category": "packs",
+    "price": 360.0,
+    "waterproof": false,
+    "description": "75L expedition-capable pack.",
+    "inventory": {
+      "One size": 5
+    }
+  },
+  {
+    "product_id": "P-1030",
+    "brand": "Osprey",
+    "name": "Osprey Daylite Plus Waterproof Pack",
+    "category": "packs",
+    "price": 75.0,
+    "waterproof": true,
+    "description": "20L daypack with rain cover.",
+    "inventory": {
+      "One size": 6
+    }
+  },
+  {
+    "product_id": "P-1031",
+    "brand": "REI Co-op",
+    "name": "REI Co-op Half Dome 2 Plus Tent",
+    "category": "tents",
+    "price": 229.0,
+    "waterproof": true,
+    "description": "Roomy 3-season 2-person tent.",
+    "inventory": {
+      "2-person": 7
+    }
+  },
+  {
+    "product_id": "P-1032",
+    "brand": "Big Agnes",
+    "name": "Big Agnes Copper Spur HV UL2",
+    "category": "tents",
+    "price": 449.95,
+    "waterproof": true,
+    "description": "Ultralight backpacking tent.",
+    "inventory": {
+      "2-person": 8
+    }
+  },
+  {
+    "product_id": "P-1033",
+    "brand": "MSR",
+    "name": "MSR Hubba Hubba NX 2",
+    "category": "tents",
+    "price": 449.95,
+    "waterproof": true,
+    "description": "Freestanding backpacking tent.",
+    "inventory": {
+      "2-person": 9
+    }
+  },
+  {
+    "product_id": "P-1034",
+    "brand": "Coleman",
+    "name": "Coleman Sundome 4-Person Tent",
+    "category": "tents",
+    "price": 119.99,
+    "waterproof": true,
+    "description": "Easy-setup family tent.",
+    "inventory": {
+      "4-person": 0
+    }
+  },
+  {
+    "product_id": "P-1035",
+    "brand": "Marmot",
+    "name": "Marmot Trestles 15 Sleeping Bag",
+    "category": "sleeping-bags",
+    "price": 129.0,
+    "waterproof": false,
+    "description": "Synthetic 3-season bag rated to 15F.",
+    "inventory": {
+      "Regular": 11
+    }
+  },
+  {
+    "product_id": "P-1036",
+    "brand": "Nemo",
+    "name": "Nemo Disco 15 Down Bag",
+    "category": "sleeping-bags",
+    "price": 319.95,
+    "waterproof": false,
+    "description": "Spoon-shaped down bag.",
+    "inventory": {
+      "Regular": 5
+    }
+  },
+  {
+    "product_id": "P-1037",
+    "brand": "Therm-a-Rest",
+    "name": "Therm-a-Rest NeoAir XLite NXT",
+    "category": "sleeping-pads",
+    "price": 199.95,
+    "waterproof": false,
+    "description": "Ultralight inflatable pad.",
+    "inventory": {
+      "Regular": 6
+    }
+  },
+  {
+    "product_id": "P-1038",
+    "brand": "Sea to Summit",
+    "name": "Sea to Summit Comfort Light Insulated Mat",
+    "category": "sleeping-pads",
+    "price": 169.95,
+    "waterproof": false,
+    "description": "Comfortable insulated pad.",
+    "inventory": {
+      "Regular": 7
+    }
+  },
+  {
+    "product_id": "P-1039",
+    "brand": "Black Diamond",
+    "name": "Black Diamond Spot 400 Headlamp",
+    "category": "lighting",
+    "price": 49.95,
+    "waterproof": true,
+    "description": "400-lumen waterproof headlamp.",
+    "inventory": {
+      "One size": 8
+    }
+  },
+  {
+    "product_id": "P-1040",
+    "brand": "Petzl",
+    "name": "Petzl Actik Core Headlamp",
+    "category": "lighting",
+    "price": 79.95,
+    "waterproof": false,
+    "description": "Rechargeable 600-lumen headlamp.",
+    "inventory": {
+      "One size": 9
+    }
+  },
+  {
+    "product_id": "P-1041",
+    "brand": "Jetboil",
+    "name": "Jetboil Flash Cooking System",
+    "category": "stoves",
+    "price": 119.95,
+    "waterproof": false,
+    "description": "Fast-boil integrated stove.",
+    "inventory": {
+      "One size": 10
+    }
+  },
+  {
+    "product_id": "P-1042",
+    "brand": "MSR",
+    "name": "MSR PocketRocket 2",
+    "category": "stoves",
+    "price": 49.95,
+    "waterproof": false,
+    "description": "Compact canister stove.",
+    "inventory": {
+      "One size": 11
+    }
+  },
+  {
+    "product_id": "P-1043",
+    "brand": "Katadyn",
+    "name": "Katadyn BeFree 1.0L Water Filter",
+    "category": "water",
+    "price": 44.95,
+    "waterproof": false,
+    "description": "Collapsible filter bottle.",
+    "inventory": {
+      "One size": 5
+    }
+  },
+  {
+    "product_id": "P-1044",
+    "brand": "Hydro Flask",
+    "name": "Hydro Flask 32 oz Wide Mouth Bottle",
+    "category": "water",
+    "price": 44.95,
+    "waterproof": false,
+    "description": "Insulated stainless bottle.",
+    "inventory": {
+      "One size": 6
+    }
+  },
+  {
+    "product_id": "P-1045",
+    "brand": "Garmin",
+    "name": "Garmin Instinct 2 Solar Watch",
+    "category": "electronics",
+    "price": 349.99,
+    "waterproof": true,
+    "description": "Rugged solar GPS watch.",
+    "inventory": {
+      "One size": 0
+    }
+  },
+  {
+    "product_id": "P-1046",
+    "brand": "Black Diamond",
+    "name": "Black Diamond Trail Trekking Poles",
+    "category": "poles",
+    "price": 109.95,
+    "waterproof": false,
+    "description": "Folding aluminum trekking poles.",
+    "inventory": {
+      "One size": 8
+    }
+  },
+  {
+    "product_id": "P-1047",
+    "brand": "Leki",
+    "name": "Leki Makalu Lite Poles",
+    "category": "poles",
+    "price": 99.95,
+    "waterproof": false,
+    "description": "Lightweight adjustable poles.",
+    "inventory": {
+      "One size": 9
+    }
+  },
+  {
+    "product_id": "P-1048",
+    "brand": "Buff",
+    "name": "Buff Original Multifunctional Headwear",
+    "category": "accessories",
+    "price": 24.99,
+    "waterproof": false,
+    "description": "Versatile neck gaiter.",
+    "inventory": {
+      "One size": 10
+    }
+  },
+  {
+    "product_id": "P-1049",
+    "brand": "Outdoor Research",
+    "name": "Outdoor Research Seattle Sombrero",
+    "category": "accessories",
+    "price": 54.0,
+    "waterproof": true,
+    "description": "Waterproof wide-brim hat.",
+    "inventory": {
+      "One size": 11
+    }
+  },
+  {
+    "product_id": "P-1050",
+    "brand": "Sealskinz",
+    "name": "Sealskinz Waterproof Cold Weather Gloves",
+    "category": "accessories",
+    "price": 65.0,
+    "waterproof": true,
+    "description": "Waterproof, insulated gloves.",
+    "inventory": {
+      "S": 5,
+      "M": 6,
+      "L": 7,
+      "XL": 8
+    }
+  },
+  {
+    "product_id": "P-1051",
+    "brand": "Gerber",
+    "name": "Gerber Suspension-NXT Multi-Tool",
+    "category": "tools",
+    "price": 39.95,
+    "waterproof": false,
+    "description": "Compact 15-in-1 multi-tool.",
+    "inventory": {
+      "One size": 6
+    }
+  }
+]

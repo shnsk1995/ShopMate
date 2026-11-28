@@ -1,0 +1,60 @@
+# Deploys the whole app (6 CDK stacks) into the AWS account behind your access keys, under your OWNER name.
+# Set up once (README, "Deploy to AWS"): repository variable OWNER (+ optional AWS_REGION), and the secrets
+# AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY in the repository environment named "aws".
+name: deploy
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", ".github/workflows/ci.yml", ".github/workflows/destroy.yml"]
+permissions:
+  contents: read
+concurrency:   # one deploy or destroy at a time per student
+  group: aws-${{ vars.OWNER }}
+  cancel-in-progress: false
+env:
+  OWNER: ${{ vars.OWNER }}
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-2' }}
+  CDK_VERSION: "2.1149.0"
+jobs:
+  deploy:
+    # The agent and API images must be ARM64 (AgentCore Runtime and the Lambda are Graviton). ARM runners are native and fast;
+    # set the repository variable RUNNER=ubuntu-latest to use x86 runners instead (the workflow then builds ARM64 under QEMU).
+    runs-on: ${{ vars.RUNNER || 'ubuntu-24.04-arm' }}
+    environment: aws
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: {enable-cache: true}
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm, cache-dependency-path: frontend/package-lock.json}
+      - uses: docker/setup-qemu-action@v3
+        if: runner.arch == 'X64'
+      - uses: docker/setup-buildx-action@v3
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+      - run: uv sync --frozen
+      - name: Preflight (owner, credentials, bootstrap, model access)
+        run: PYTHONPATH=. uv run python scripts/preflight.py
+      - name: Tests
+        run: |
+          uv run ruff check .
+          uv run pytest -q
+      - name: Build the web app and the tools package
+        run: |
+          (cd frontend && npm ci && npm run build)
+          uv run python scripts/build_lambda.py
+      - name: Deploy all stacks
+        run: npx --yes aws-cdk@${CDK_VERSION} deploy --all --require-approval never --outputs-file cdk-outputs.json
+      - name: Smoke test the deployed site (temporary Cognito user, deleted afterwards)
+        run: PYTHONPATH=. uv run --with pycognito python scripts/smoke_deployed.py
+      - name: Summary
+        if: always()
+        run: |
+          URL=$(python3 -c "import json;print(next(v for s in json.load(open('cdk-outputs.json')).values() for k,v in s.items() if k=='SiteUrl'))" 2>/dev/null || true)
+          echo "### Deployed for \`${OWNER}\`" >> "$GITHUB_STEP_SUMMARY"
+          [ -n "$URL" ] && echo "Open the app: $URL" >> "$GITHUB_STEP_SUMMARY" || echo "No site URL (the deploy did not finish)." >> "$GITHUB_STEP_SUMMARY"

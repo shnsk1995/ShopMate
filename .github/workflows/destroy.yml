@@ -1,0 +1,48 @@
+# Removes EVERYTHING this student's deployment created (stacks, database, roles, logs, secrets ...) and then proves it:
+# the sweep rescans the account and fails this workflow if anything with your OWNER prefix is still there.
+name: destroy
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type your OWNER name to confirm. This deletes the database and every resource of your deployment."
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: aws-${{ vars.OWNER }}
+  cancel-in-progress: false
+env:
+  OWNER: ${{ vars.OWNER }}
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-2' }}
+  CDK_VERSION: "2.1149.0"
+jobs:
+  destroy:
+    runs-on: ubuntu-latest      # no images are built when destroying, so x86 is fine
+    environment: aws
+    timeout-minutes: 60
+    steps:
+      - name: Confirm
+        env:
+          CONFIRM: ${{ inputs.confirm }}   # via env, never interpolated into the script (script injection)
+        run: |
+          [ -n "$OWNER" ] || { echo "Set the repository variable OWNER first"; exit 1; }
+          [ "$CONFIRM" = "$OWNER" ] || { echo "Confirmation '$CONFIRM' does not match OWNER '$OWNER'"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+      - run: uv sync --frozen
+      - name: Placeholders so the CDK app can synthesize (nothing is built or deployed)
+        run: |
+          mkdir -p frontend/dist && echo '<!doctype html>' > frontend/dist/index.html
+          uv run python scripts/build_lambda.py
+      - name: Destroy all stacks
+        run: npx --yes aws-cdk@${CDK_VERSION} destroy --all --force
+      - name: Remove what CDK does not own, and verify nothing is left
+        run: PYTHONPATH=. uv run python scripts/sweep.py --delete --wait 900
+      - name: Final proof
+        run: PYTHONPATH=. uv run python scripts/sweep.py --report

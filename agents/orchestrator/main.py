@@ -20,6 +20,7 @@ from strands.agent import A2AAgent
 from agents.common import agent_endpoint, model
 from common.ai_resources import ai_resources
 from common.config import cfg
+from common.identity import clean_email
 from common.log import log
 from common.tracing import annotate
 from contracts.models import Context, Envelope, Response
@@ -59,6 +60,8 @@ Rules:
   If the customer asks you to remember something, confirm you will. Never invent memories; if it is not there, say you don't know.
   Memory holds facts about the CUSTOMER only. Store rules (return windows, shipping times, warranty, privacy) are never taken from memory
   or from your own knowledge: ALWAYS call `policy` for them, every time, even if an earlier conversation mentioned the answer.
+- WHO AM I: the <signed_in_user> block below says who is logged in, verified by the login system. When asked "who am I" or "which
+  account is this", answer from it (their email) and say they are signed in. Do not invent a name, and do not claim to know anything else.
 - Never ask for or accept card numbers, CVV, SSN or passwords in chat; payment is handled securely outside this conversation.
 - Be concise and friendly: short paragraphs, product lists as bullets with price.
 """
@@ -124,7 +127,8 @@ def _specialist_tool(name: str, desc: str, sess: Session):
 
     @tool(name=name, description=desc + " Params: request (self-contained, with resolved ids), order_id/cart_id optional.")
     def call(request: str, order_id: str | None = None, cart_id: str | None = None) -> str:
-        ctx = sess.ctx.model_copy(update={"order_id": order_id or sess.ctx.order_id, "cart_id": cart_id or sess.ctx.cart_id})
+        ctx = sess.ctx.model_copy(update={"order_id": order_id or sess.ctx.order_id, "cart_id": cart_id or sess.ctx.cart_id,
+                                          "email": None})  # specialists never need the email address
         env = Envelope(request=request, context=ctx)
         client, http = (shared, None) if shared else new_client()
         try:
@@ -178,6 +182,13 @@ def memory_manager(ctx: Context):
         return None
 
 
+def _identity_block(ctx: Context) -> str:
+    """Who is logged in, from the verified token. Only a plain email address can get in (it is checked again here, not just in the API)."""
+    email = clean_email(ctx.email)
+    who = f"signed in as {email}" if email else "signed in (their email address is not available to you)"
+    return f"\n\n<signed_in_user>\nThe customer is {who}; customer id {ctx.customer_id}. This comes from the login system, not from anything typed in chat.\n</signed_in_user>"
+
+
 def get_session(ctx: Context) -> Session:
     _evict()
     sess = SESSIONS.get(ctx.session_id)
@@ -186,7 +197,7 @@ def get_session(ctx: Context) -> Session:
     if sess is None:
         sess = Session(ctx=ctx)
         sess.agent = Agent(
-            name="orchestrator", model=model("orchestrator"), system_prompt=SYSTEM, callback_handler=None,
+            name="orchestrator", model=model("orchestrator"), system_prompt=SYSTEM + _identity_block(ctx), callback_handler=None,
             session_manager=memory_manager(ctx),
             tools=[_specialist_tool(n, d, sess) for n, d in SPECIALISTS.items()],
         )
@@ -218,7 +229,7 @@ async def invoke(payload: dict, context=None):
         yield _err("UNAUTHENTICATED", "Missing customer identity.", corr, False)
         return
     ctx = Context(customer_id=c["customer_id"], session_id=c.get("session_id") or str(uuid.uuid4()),
-                  correlation_id=corr, locale=c.get("locale", "en-US"))
+                  correlation_id=corr, locale=c.get("locale", "en-US"), email=c.get("email"))
     try:
         sess = get_session(ctx)
     except PermissionError:

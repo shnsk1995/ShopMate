@@ -24,6 +24,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field, field_validator
 
 from common.config import cfg, port
+from common.identity import clean_email
 from common.log import log
 from common.tracing import annotate, current_trace_id, setup_tracing
 
@@ -43,15 +44,15 @@ def _jwks() -> jwt.PyJWKClient:
     return jwt.PyJWKClient(f"https://cognito-idp.{region}.amazonaws.com/{USER_POOL_ID}/.well-known/jwks.json")
 
 
-def customer(authorization: str | None = Header(default=None), x_dev_customer: str | None = Header(default=None)) -> str:
-    """Verified customer id. Auth on: Cognito JWT `sub`. Auth off (local dev): X-Dev-Customer or C-demo."""
+def identity(authorization: str | None = Header(default=None), x_dev_customer: str | None = Header(default=None)) -> tuple[str, str | None]:
+    """(customer id, email) of the caller. Auth on: from the verified Cognito token (`sub`, `email`). Auth off (local dev): X-Dev-Customer or C-demo."""
     if not AUTH_ON:
         if os.environ.get("ENVIRONMENT") == "prod":  # fail closed: never serve production without login
             raise HTTPException(503, "Authentication is not configured")
         cid = x_dev_customer or "C-demo"
         if not re.match(r"^C-[A-Za-z0-9-]{1,40}$", cid):
             raise HTTPException(400, "Invalid dev customer id")
-        return cid
+        return cid, None
     if not authorization or not authorization.lower().startswith("bearer "):
         raise HTTPException(401, "Missing bearer token")
     token = authorization.split(" ", 1)[1]
@@ -65,7 +66,7 @@ def customer(authorization: str | None = Header(default=None), x_dev_customer: s
         raise HTTPException(401, "Wrong client")
     if claims.get("token_use") == "id" and claims.get("aud") != CLIENT_ID:
         raise HTTPException(401, "Wrong audience")
-    return "C-" + claims["sub"][:8]
+    return "C-" + claims["sub"][:8], clean_email(claims.get("email"))
 
 
 @app.get("/health")
@@ -150,11 +151,13 @@ def _invoke_orchestrator(payload: dict, session_id: str) -> Iterator[str]:
 
 
 @app.post("/api/chat")
-def chat(body: ChatIn, customer_id: str = Depends(customer)):
+def chat(body: ChatIn, who: tuple[str, str | None] = Depends(identity)):
+    customer_id, email = who
     rate_limit(customer_id)
     session_id = body.session_id or str(uuid.uuid4())
     corr = str(uuid.uuid4())
-    payload = {"prompt": body.message, "context": {"customer_id": customer_id, "session_id": f"{customer_id}:{session_id}", "correlation_id": corr}}
+    payload = {"prompt": body.message, "context": {"customer_id": customer_id, "session_id": f"{customer_id}:{session_id}", "correlation_id": corr,
+                                                    **({"email": email} if email else {})}}
     annotate(correlation_id=corr, **{"enduser.id": customer_id, "session.id": session_id})
     log("chat", corr, customer=customer_id, chars=len(body.message))
 

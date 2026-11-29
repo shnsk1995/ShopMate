@@ -13,6 +13,7 @@ class Context(BaseModel):
     cart_id: str | None = None
     order_id: str | None = None
     locale: str = "en-US"
+    email: str | None = None  # verified by the login system; only the orchestrator ever sees it
 
 
 class Envelope(BaseModel):
